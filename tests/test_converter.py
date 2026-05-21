@@ -79,6 +79,22 @@ invalid_blocks = [
 ]
 
 
+def test_text_with_empty_style_dict_is_treated_as_plain_text():
+    blocks = [
+        {
+            "type": "rich_text",
+            "elements": [
+                {
+                    "type": "rich_text_section",
+                    "elements": [{"type": "text", "text": "sample", "style": {}}],
+                }
+            ],
+        }
+    ]
+
+    assert blocks_to_markdown(blocks) == "sample"
+
+
 # testdataset
 fake = Faker()
 sentence = fake.sentences(1)[0]
