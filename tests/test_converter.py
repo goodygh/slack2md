@@ -72,13 +72,14 @@ valid_blocks = [
                             {"type": "text", "text": word, "style": {"italic": True}},
                             {"type": "text", "text": word, "style": {"strike": True}},
                             {"type": "text", "text": word, "style": {"underline": True}},
+                            {"type": "text", "text": word, "style": {"code": True}},
                             {"type": "link", "url": uri, "text": word},
                         ],
                     }
                 ],
             }
         ],
-        f"**{word}***{word}*~~{word}~~<u>{word}</u>[{word}]({uri})",
+        f"**{word}***{word}*~~{word}~~<u>{word}</u>`{word}`[{word}]({uri})",
     ),
     (
         [
