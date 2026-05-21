@@ -69,12 +69,13 @@ valid_blocks = [
                         "elements": [
                             {"type": "text", "text": word, "style": {"bold": True}},
                             {"type": "text", "text": word, "style": {"italic": True}},
+                            {"type": "text", "text": word, "style": {"strike": True}},
                         ],
                     }
                 ],
             }
         ],
-        f"**{word}***{word}*",
+        f"**{word}***{word}*~~{word}~~",
     ),
 ]
 
