@@ -59,6 +59,10 @@ def _parse_element_quote(element):
     parsed = _parse_elements(element)
     return [f"> {e}\n" for e in parsed]
 
+def _parse_element_preformatted(element):
+    parsed = "\n".join(_parse_elements(element))
+    return [f"```\n{parsed}\n```"]
+
 def _parse_elements(element):
     result = []
     elements = element.get("elements", False)
@@ -75,6 +79,7 @@ TYPE_PARSER = {
     "rich_text_section": _parse_elements,
     "rich_text_list": _parse_text_list,
     "rich_text_quote": _parse_element_quote,
+    "rich_text_preformatted": _parse_element_preformatted,
     "text": _parse_text,
     "link": _parse_element_link,
 }
