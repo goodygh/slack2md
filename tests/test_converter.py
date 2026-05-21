@@ -82,6 +82,12 @@ invalid_blocks = [
             "elements": [{"type": "emoji", "name": "slightly_smiling_face"}],
         }
     ],
+    [
+        {
+            "type": "rich_text_section",
+            "elements": [{"type": "emoji", "unicode": "1f44d-1f3fxd"}],
+        }
+    ],
 ]
 
 
@@ -283,6 +289,17 @@ valid_blocks = [
             }
         ],
         ("🙂"),
+    ),
+    (
+        [
+            {
+                "type": "rich_text_section",
+                "elements": [
+                    {"type": "emoji", "name": "+1::skin-tone-4", "unicode": "1f44d-1f3fd"}
+                ],
+            }
+        ],
+        ("👍🏽"),
     ),
 ]
 
