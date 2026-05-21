@@ -42,15 +42,20 @@ def _parse_text(element):
     return [str(element["text"])]
 
 def _parse_text_list(element):
-    indent = element.get("indent", 0)
-    indentation = "  " * indent
+    indentation = "  " * element.get("indent", 0)
+    style = element.get("style", "bullet")
 
     parsed = _parse_elements(element)
-    return list(map(lambda e: f"{indentation}* {e}\n", parsed))
+
+    if style == "ordered":
+        return [f"{indentation}{i+1}. {e}\n" for i, e in enumerate(parsed)]
+    else:
+        return [f"{indentation}* {e}\n" for e in parsed]
 
 def _parse_elements(element):
     result = []
     elements = element.get("elements", False)
+
 
     if isinstance(elements, Iterable):
         for element in elements:
