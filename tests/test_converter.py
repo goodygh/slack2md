@@ -113,7 +113,7 @@ valid_blocks = [
                 ],
             }
         ],
-        "Nonesamplesample",
+        "samplesample",
     ),
     (
         [
