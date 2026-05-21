@@ -18,6 +18,7 @@
             ruff
             pytest
             pytest-cov
+            faker
             mypy
           ];
           src = null;
