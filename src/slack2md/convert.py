@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import Any
+from typing import Any, Dict, List
 
 
 def _parse_style_bold(element: Mapping[str, Any]) -> str:
@@ -17,44 +17,60 @@ def _parse_style_strike(element: Mapping[str, Any]) -> str:
 
 
 def _parse_element_link(element: Mapping[str, Any]) -> str:
-    return f"[{element['text']}]({element['url']})"
-
-
-def _parse_element(element: Mapping[str, Any]) -> str:
     match element["type"]:
-        case "text":
-            if "style" not in element or not isinstance(element["style"], dict):
-                return str(element["text"])
-
-            style_name = list(element["style"].keys())[0]
-            style_enabled = list(element["style"].values())[0]
-            style_function_name = f"_parse_style_{style_name}"
-
-            if style_enabled and style_function_name in globals():
-                style_function = globals()[f"_parse_style_{style_name}"]
-                return str(style_function(element))
-
-            return str(element["text"])
-
         case "link":
             if "url" not in element or "text" not in element:
                 pass
 
-            return str(_parse_element_link(element))
+            return [f"[{element['text']}]({element['url']})"]
 
-    return ""
+    return []
+
+def _parse_text(element):
+    if "style" not in element or not isinstance(element["style"], dict):
+        return [str(element["text"])]
+
+    style_name = list(element["style"].keys())[0]
+    style_enabled = list(element["style"].values())[0]
+    style_function_name = f"_parse_style_{style_name}"
+
+    if style_enabled and style_function_name in globals():
+        style_function = globals()[f"_parse_style_{style_name}"]
+        return [str(style_function(element))]
+
+    return [str(element["text"])]
+
+def _parse_elements(element):
+    result = []
+    elements = element.get("elements", False)
+
+    if isinstance(elements, Iterable):
+        for element in elements:
+            result = result + _parse_types(element)
+
+    return result
+
+TYPE_PARSER = {
+    "rich_text": _parse_elements,
+    "rich_text_section": _parse_elements,
+    "text": _parse_text,
+    "link": _parse_element_link,
+}
+
+def _parse_types(elements):
+    if isinstance(elements, Dict):
+        element_type = elements.get("type", False)
+        if element_type and element_type in TYPE_PARSER:
+            return TYPE_PARSER[element_type](elements)
+
+    return []
 
 
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
-    output = ""
-    for block in blocks:
-        if "elements" not in block or not isinstance(block["elements"], Iterable):
-            break
+    output = []
 
-        for element in block["elements"]:
-            if "elements" not in element or not isinstance(element["elements"], Iterable):
-                break
-            for e in element["elements"]:
-                output += _parse_element(e)
+    if isinstance(blocks, List):
+        for block in blocks:
+            output = output + _parse_types(block)
 
-    return output
+    return "".join(output)
