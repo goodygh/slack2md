@@ -79,6 +79,27 @@ valid_blocks = [
         ],
         f"**{word}***{word}*~~{word}~~[{word}]({uri})",
     ),
+    (
+        [
+            {
+                "type": "rich_text_list",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1"}],
+                    },
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 2"}],
+                    },
+                ],
+                "style": "bullet",
+                "indent": 0,
+                "border": 0,
+            }
+        ],
+        (f"* {word} 1\n* {word} 2\n"),
+    ),
 ]
 
 
