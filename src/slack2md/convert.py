@@ -4,16 +4,16 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
-def parse_bold(text: str) -> str:
-    return f"**{text}**"
+def parse_element_bold(element: Mapping[str, Any]) -> str:
+    return f"**{element['text']}**"
 
 
-def parse_italic(text: str) -> str:
-    return f"*{text}*"
+def parse_element_italic(element: Mapping[str, Any]) -> str:
+    return f"*{element['text']}*"
 
 
-def parse_strike(text: str) -> str:
-    return f"~~{text}~~"
+def parse_element_strike(element: Mapping[str, Any]) -> str:
+    return f"~~{element['text']}~~"
 
 
 def _parse_element(element: Mapping[str, Any]) -> str:
@@ -24,11 +24,11 @@ def _parse_element(element: Mapping[str, Any]) -> str:
 
             style_name = list(element["style"].keys())[0]
             style_enabled = list(element["style"].values())[0]
-            style_function_name = f"parse_{style_name}"
+            style_function_name = f"parse_element_{style_name}"
 
             if style_enabled and style_function_name in globals():
-                style_function = globals()[f"parse_{style_name}"]
-                return str(style_function(element["text"]))
+                style_function = globals()[f"parse_element_{style_name}"]
+                return str(style_function(element))
 
             return str(element["text"])
 
