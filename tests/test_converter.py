@@ -141,6 +141,18 @@ valid_blocks = [
         ],
         (f"1. {word} 1\n  1. {word} 1.1\n"),
     ),
+    (
+        [
+            {
+                "type": "rich_text_quote",
+                "elements": [{
+                    "type": "text",
+                    "text": word
+                }]
+            }
+        ],
+        (f"> {word}"),
+    ),
 ]
 
 
