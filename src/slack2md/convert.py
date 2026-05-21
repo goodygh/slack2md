@@ -12,6 +12,10 @@ def parse_italic(text: str) -> str:
     return f"*{text}*"
 
 
+def parse_strike(text: str) -> str:
+    return f"~~{text}~~"
+
+
 def _parse_element(element: Mapping[str, Any]) -> str:
     match element["type"]:
         case "text":
