@@ -76,6 +76,12 @@ invalid_blocks = [
             ],
         }
     ],
+    [
+        {
+            "type": "rich_text_section",
+            "elements": [{"type": "emoji", "name": "slightly_smiling_face"}],
+        }
+    ],
 ]
 
 
@@ -266,6 +272,17 @@ valid_blocks = [
             }
         ],
         (f"```\n{word}\n```"),
+    ),
+    (
+        [
+            {
+                "type": "rich_text_section",
+                "elements": [
+                    {"type": "emoji", "name": "slightly_smiling_face", "unicode": "1f642"}
+                ],
+            }
+        ],
+        ("🙂"),
     ),
 ]
 
