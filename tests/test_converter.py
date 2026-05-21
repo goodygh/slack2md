@@ -18,16 +18,24 @@ def invalid_blocks():
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "text": None}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": None}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": []}]}],
-        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}]}],
+        [
+            {
+                "type": "rich_text",
+                "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}],
+            }
+        ],
         [
             {
                 "type": "rich_text",
                 "elements": [
-                    {"type": "rich_text_section", "elements": [
-                        {"type": "text", "text": None},
-                        {"type": "text", "text": "sample", "style": None},
-                        {"type": "text", "text": "sample", "style": {"nope": None}},
-                    ]}
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {"type": "text", "text": None},
+                            {"type": "text", "text": "sample", "style": None},
+                            {"type": "text", "text": "sample", "style": {"nope": None}},
+                        ],
+                    }
                 ],
             }
         ],
@@ -41,14 +49,31 @@ word = fake.words(1)[0]
 
 valid_blocks = [
     (
-        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": "text", "text": sentence}]}]}],
+        [
+            {
+                "type": "rich_text",
+                "elements": [
+                    {"type": "rich_text_section", "elements": [{"type": "text", "text": sentence}]}
+                ],
+            }
+        ],
         sentence,
     ),
     (
-        [{"type": "rich_text","elements": [{"type": "rich_text_section","elements": [
-                {"type": "text", "text": word, "style": {"bold": True}},
-                {"type": "text", "text": word, "style": {"italic": True}},
-        ]}]}],
+        [
+            {
+                "type": "rich_text",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {"type": "text", "text": word, "style": {"bold": True}},
+                            {"type": "text", "text": word, "style": {"italic": True}},
+                        ],
+                    }
+                ],
+            }
+        ],
         f"**{word}***{word}*",
     ),
 ]
