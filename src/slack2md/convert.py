@@ -81,6 +81,16 @@ def _parse_element_preformatted(element: Mapping[str, Any]) -> list[str]:
     return [f"```\n{parsed}\n```"]
 
 
+def _parse_element_emoji(element: Mapping[str, Any]) -> list[str]:
+    if "unicode" not in element:
+        return []
+
+    emoji = element["unicode"].rjust(8, "0")
+    emoji_uni = chr(int(emoji, 16))
+
+    return [emoji_uni]
+
+
 def _parse_elements(element: Mapping[str, Any]) -> list[str]:
     result: list[str] = []
     elements = element.get("elements", False)
@@ -100,6 +110,7 @@ TYPE_PARSER = {
     "rich_text_preformatted": _parse_element_preformatted,
     "text": _parse_text,
     "link": _parse_element_link,
+    "emoji": _parse_element_emoji,
 }
 
 
