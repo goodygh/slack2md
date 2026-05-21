@@ -13,13 +13,24 @@ def invalid_blocks():
         [{"type": "rich_text"}],
         [{"type": "rich_text", "elements": None}],
         [{"type": "rich_text", "elements": []}],
-        [{"type": "rich_text", "elements": [{"type": None }]}],
+        [{"type": "rich_text", "elements": [{"type": None}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section"}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "text": None}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": None}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": []}]}],
         [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}]}],
-        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": "text", "text": None}]}]}],
+        [
+            {
+                "type": "rich_text",
+                "elements": [
+                    {"type": "rich_text_section", "elements": [
+                        {"type": "text", "text": None},
+                        {"type": "text", "text": "sample", "style": None},
+                        {"type": "text", "text": "sample", "style": {"nope": None}},
+                    ]}
+                ],
+            }
+        ],
     ]
 
 
@@ -60,5 +71,4 @@ def test_blocks_to_markdown_invalid_inputs(invalid_blocks):
 
 @pytest.mark.parametrize("value, expected", valid_blocks)
 def test_blocks_to_markdown_valid_inputs(value, expected):
-    print(value)
     assert blocks_to_markdown(value) == expected
