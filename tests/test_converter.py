@@ -28,6 +28,7 @@ invalid_blocks = [
 fake = Faker()
 sentence = fake.sentences(1)[0]
 word = fake.words(1)[0]
+uri = fake.uri()
 
 valid_blocks = [
     (
@@ -70,12 +71,13 @@ valid_blocks = [
                             {"type": "text", "text": word, "style": {"bold": True}},
                             {"type": "text", "text": word, "style": {"italic": True}},
                             {"type": "text", "text": word, "style": {"strike": True}},
+                            {"type": "link", "url": uri, "text": word},
                         ],
                     }
                 ],
             }
         ],
-        f"**{word}***{word}*~~{word}~~",
+        f"**{word}***{word}*~~{word}~~[{word}]({uri})",
     ),
 ]
 
