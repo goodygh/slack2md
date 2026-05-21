@@ -21,6 +21,28 @@ invalid_blocks = [
             "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}],
         }
     ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [{"type": "rich_text_section", "elements": [{"type": "link"}]}],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [
+                {"type": "rich_text_section", "elements": [{"type": "link", "url": "uri"}]}
+            ],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [
+                {"type": "rich_text_section", "elements": [{"type": "link", "text": "word"}]}
+            ],
+        }
+    ],
 ]
 
 
