@@ -5,4 +5,11 @@ from typing import Any
 
 
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
-    return "Hello\nWorld"
+    output = ""
+
+    for block in blocks:
+        for element in block["elements"]:
+            for e in element["elements"]:
+                output += e["text"]
+
+    return output
