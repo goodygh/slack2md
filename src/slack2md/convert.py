@@ -16,6 +16,10 @@ def parse_element_strike(element: Mapping[str, Any]) -> str:
     return f"~~{element['text']}~~"
 
 
+def parse_element_link(element: Mapping[str, Any]) -> str:
+    return f"[{element['text']}]({element['url']})"
+
+
 def _parse_element(element: Mapping[str, Any]) -> str:
     match element["type"]:
         case "text":
@@ -31,6 +35,12 @@ def _parse_element(element: Mapping[str, Any]) -> str:
                 return str(style_function(element))
 
             return str(element["text"])
+
+        case "link":
+            if "url" not in element or "text" not in element:
+                pass
+
+            return str(parse_element_link(element))
 
     return ""
 
