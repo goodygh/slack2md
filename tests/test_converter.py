@@ -163,7 +163,7 @@ valid_blocks = [
                             {
                                 "type": "text",
                                 "text": word,
-                                "style": {"strike": True, "underline": True, "italic": True},
+                                "style": {"strike": True, "underline": True, "italic": True, "bold": False},
                             }
                         ],
                     }
