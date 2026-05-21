@@ -5,6 +5,7 @@ from slack2md import blocks_to_markdown
 
 invalid_blocks = [
     [],
+    ["string"],
     [{}],
     [{"type": None}],
     [{"type": "rich_text"}],
@@ -300,6 +301,15 @@ valid_blocks = [
             }
         ],
         ("👍🏽"),
+    ),
+    (
+        [
+            {
+                "type": "unkown",
+                "elements": [{"type": "text", "text": "unkown"}],
+            }
+        ],
+        ("unkown"),
     ),
 ]
 
