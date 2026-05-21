@@ -25,14 +25,10 @@ def _parse_style_code(element: Mapping[str, Any]) -> str:
 
 
 def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
-    match element["type"]:
-        case "link":
-            if "url" not in element or "text" not in element:
-                pass
+    if "url" not in element or "text" not in element:
+        return []
 
-            return [f"[{element['text']}]({element['url']})"]
-
-    return []
+    return [f"[{element['text']}]({element['url']})"]
 
 
 def _parse_text(element: Mapping[str, Any]) -> list[str]:
