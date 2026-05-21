@@ -4,11 +4,11 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
-def _parse_element(element) -> str:
+def _parse_element(element: Mapping[str, Any]) -> str:
     match element["type"]:
         case "text":
             if "style" not in element:
-                return element["text"]
+                return str(element["text"])
 
             if element["style"]["bold"]:
                 return f"**{element['text']}**"
