@@ -1,6 +1,20 @@
+import pytest
 from faker import Faker
 
 from slack2md import blocks_to_markdown
+
+
+@pytest.fixture
+def invalid_blocks():
+    return [
+        [],
+        [{}],
+        [{"type": "rich_text"}],
+        [{"type": "rich_text", "elements": None}],
+        [{"type": "rich_text", "elements": []}],
+        [{"type": "rich_text", "elements": [{"type": "text"}]}],
+        [{"type": "rich_text", "elements": [{"type": "text", "text": None}]}],
+    ]
 
 
 def test_rich_text_plain_text_section():
@@ -21,3 +35,7 @@ def test_rich_text_plain_text_section():
         ]
 
         assert blocks_to_markdown(blocks) == sentence
+
+
+def test_blocks_to_markdown_invalid_inputs(invalid_blocks):
+    assert blocks_to_markdown(invalid_blocks) == ""
