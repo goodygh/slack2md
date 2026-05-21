@@ -84,22 +84,31 @@ valid_blocks = [
         [
             {
                 "type": "rich_text_list",
-                "elements": [
-                    {
-                        "type": "rich_text_section",
-                        "elements": [{"type": "text", "text": f"{word} 1"}],
-                    },
-                    {
-                        "type": "rich_text_section",
-                        "elements": [{"type": "text", "text": f"{word} 2"}],
-                    },
-                ],
+                "elements": [{
+                    "type": "rich_text_section",
+                    "elements": [{
+                        "type": "text",
+                        "text": f"{word} 1"
+                    }]
+                }],
                 "style": "bullet",
                 "indent": 0,
-                "border": 0,
+                "border": 0
+            }, {
+                "type": "rich_text_list",
+                "elements": [{
+                    "type": "rich_text_section",
+                    "elements": [{
+                        "type": "text",
+                        "text": f"{word} 1.1"
+                    }]
+                }],
+                "style": "bullet",
+                "indent": 1,
+                "border": 0
             }
         ],
-        (f"* {word} 1\n* {word} 2\n"),
+        (f"* {word} 1\n  * {word} 1.1\n"),
     ),
 ]
 
