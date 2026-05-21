@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "slack2md"
+version = "0.0.1"
+description = "Convert Slack rich_text blocks to Markdown"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "goodygh" }]
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# E,F: pycodestyle/pyflakes
+# I: import sorting
+# UP: pyupgrade
+# B: bugbear
+# SIM: simplify
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_configs = true
+files = ["src/slack2md"]
