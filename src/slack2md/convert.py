@@ -147,8 +147,10 @@ def _parse_types(elements: Mapping[str, Any]) -> list[str]:
         if element_type:
             if element_type in TYPE_PARSER:
                 return TYPE_PARSER[element_type](elements)
-            else:
+            elif isinstance(elements.get("elements"), list):
                 return TYPE_PARSER["rich_text"](elements)
+            else:
+                return [f"unsupported type: {element_type}"]
 
     return []
 
