@@ -24,6 +24,15 @@ def _parse_style_code(text: str) -> str:
     return f"`{text}`"
 
 
+STYLE_PARSER = {
+    "bold": _parse_style_bold,
+    "italic": _parse_style_italic,
+    "strike": _parse_style_strike,
+    "underline": _parse_style_underline,
+    "code": _parse_style_code,
+}
+
+
 def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
     if "url" not in element or "text" not in element:
         return []
@@ -35,11 +44,8 @@ def _parse_styles(element: Mapping[str, Any]) -> list[str]:
     result = element["text"]
 
     for style_name, enabled in element["style"].items():
-        style_function_name = f"_parse_style_{style_name}"
-
-        if enabled and style_function_name in globals():
-            style_function = globals()[f"_parse_style_{style_name}"]
-            result = str(style_function(result))
+        if enabled and style_name in STYLE_PARSER:
+            result = str(STYLE_PARSER[style_name](result))
 
     return [result]
 
