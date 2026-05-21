@@ -34,10 +34,10 @@ def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
 def _parse_styles(element: Mapping[str, Any]) -> list[str]:
     result = element["text"]
 
-    for style_name in element["style"]:
+    for style_name, enabled in element["style"].items():
         style_function_name = f"_parse_style_{style_name}"
 
-        if style_function_name in globals():
+        if enabled and style_function_name in globals():
             style_function = globals()[f"_parse_style_{style_name}"]
             result = str(style_function(result))
 
