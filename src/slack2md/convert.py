@@ -119,8 +119,11 @@ TYPE_PARSER = {
 def _parse_types(elements: Mapping[str, Any]) -> list[str]:
     if isinstance(elements, dict):
         element_type = elements.get("type", False)
-        if element_type and element_type in TYPE_PARSER:
-            return TYPE_PARSER[element_type](elements)
+        if element_type:
+            if element_type in TYPE_PARSER:
+                return TYPE_PARSER[element_type](elements)
+            else:
+                return TYPE_PARSER["rich_text"](elements)
 
     return []
 
