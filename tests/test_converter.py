@@ -65,14 +65,6 @@ invalid_blocks = [
         {
             "type": "rich_text",
             "elements": [
-                {"type": "rich_text_section", "elements": [{"type": "link", "url": "uri"}]}
-            ],
-        }
-    ],
-    [
-        {
-            "type": "rich_text",
-            "elements": [
                 {"type": "rich_text_section", "elements": [{"type": "link", "text": "word"}]}
             ],
         }
@@ -310,6 +302,15 @@ valid_blocks = [
             }
         ],
         ("unkown"),
+    ),
+    (
+        [
+            {
+                "type": "rich_text_section",
+                "elements": [{"type": "link", "url": "https://example.com"}],
+            }
+        ],
+        ("https://example.com"),
     ),
 ]
 
