@@ -153,6 +153,19 @@ valid_blocks = [
         ],
         (f"> {word}\n"),
     ),
+    (
+        [
+            {
+                "type": "rich_text_preformatted",
+                "elements": [{
+                    "type": "text",
+                    "text": word
+                }],
+                "border": 0
+            }
+        ],
+        (f"```\n{word}\n```"),
+    ),
 ]
 
 
