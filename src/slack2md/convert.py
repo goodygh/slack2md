@@ -102,6 +102,13 @@ def _parse_element_emoji(element: Mapping[str, Any]) -> list[str]:
         return []
 
 
+def _parse_element_user(element: Mapping[str, Any]) -> list[str]:
+    if "user_id" not in element:
+        return []
+    else:
+        return [f"@{element['user_id']}"]
+
+
 def _parse_elements(element: Mapping[str, Any]) -> list[str]:
     result: list[str] = []
     elements = element.get("elements", False)
@@ -122,6 +129,7 @@ TYPE_PARSER = {
     "text": _parse_text,
     "link": _parse_element_link,
     "emoji": _parse_element_emoji,
+    "user": _parse_element_user,
 }
 
 
