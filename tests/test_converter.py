@@ -312,6 +312,15 @@ valid_blocks = [
         ],
         ("https://example.com"),
     ),
+    (
+        [
+            {
+                "type": "rich_text_section",
+                "elements": [{"type": "user", "user_id": "U123456"}],
+            }
+        ],
+        ("@U123456"),
+    ),
 ]
 
 
