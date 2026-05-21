@@ -82,13 +82,15 @@ def _parse_element_preformatted(element: Mapping[str, Any]) -> list[str]:
 
 
 def _parse_element_emoji(element: Mapping[str, Any]) -> list[str]:
-    if "unicode" not in element:
+    unicode_value = element.get("unicode")
+    if not isinstance(unicode_value, str) or not unicode_value:
         return []
 
-    emoji = element["unicode"].rjust(8, "0")
-    emoji_uni = chr(int(emoji, 16))
-
-    return [emoji_uni]
+    try:
+        parts = unicode_value.split("-")
+        return ["".join(chr(int(part, 16)) for part in parts)]
+    except ValueError:
+        return []
 
 
 def _parse_elements(element: Mapping[str, Any]) -> list[str]:
