@@ -297,20 +297,20 @@ valid_blocks = [
     (
         [
             {
-                "type": "unkown",
-                "elements": [{"type": "text", "text": "unkown"}],
+                "type": "unknown",
+                "elements": [{"type": "text", "text": "unknown"}],
             }
         ],
-        ("unkown"),
+        ("unknown"),
     ),
     (
         [
             {
-                "type": "unkown",
-                "name": "unkown",
+                "type": "unknown",
+                "name": "unknown",
             }
         ],
-        ("unsupported type: unkown"),
+        ("unsupported type: unknown"),
     ),
     (
         [
