@@ -40,8 +40,17 @@ sentence = fake.sentences(1)[0]
 word = fake.words(1)[0]
 
 valid_blocks = [
-    ([{ "type": "rich_text", "elements": [{"type": "rich_text_section", "elements":[{"type": "text", "text": sentence}]}]}], sentence),
-    ([{ "type": "rich_text", "elements": [{ "type": "rich_text_section", "elements": [{"type": "text", "text": word, "style": {"bold": True}}]}]}], f"**{word}**")
+    (
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": "text", "text": sentence}]}]}],
+        sentence,
+    ),
+    (
+        [{"type": "rich_text","elements": [{"type": "rich_text_section","elements": [
+                {"type": "text", "text": word, "style": {"bold": True}},
+                {"type": "text", "text": word, "style": {"italic": True}},
+        ]}]}],
+        f"**{word}***{word}*",
+    ),
 ]
 
 
