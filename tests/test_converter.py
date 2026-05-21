@@ -321,6 +321,15 @@ valid_blocks = [
         ],
         ("@U123456"),
     ),
+    (
+        [
+            {
+                "type": "rich_text_section",
+                "elements": [{"type": "broadcast", "range": "range"}],
+            }
+        ],
+        ("@range"),
+    ),
 ]
 
 
