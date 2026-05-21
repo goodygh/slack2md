@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from typing import Any
 
 
@@ -85,7 +85,7 @@ def _parse_elements(element: Mapping[str, Any]) -> list[str]:
     result: list[str] = []
     elements = element.get("elements", False)
 
-    if isinstance(elements, Iterable):
+    if isinstance(elements, list):
         for element in elements:
             result = result + _parse_types(element)
 
@@ -112,7 +112,7 @@ def _parse_types(elements: Mapping[str, Any]) -> list[str]:
     return []
 
 
-def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
+def blocks_to_markdown(blocks: list[Mapping[str, Any]]) -> str:
     output: list[str] = [""]
 
     if isinstance(blocks, list):
