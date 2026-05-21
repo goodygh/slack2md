@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import Any, Dict, List
+from typing import Any
 
 
 def _parse_style_bold(element: Mapping[str, Any]) -> str:
@@ -11,14 +11,18 @@ def _parse_style_bold(element: Mapping[str, Any]) -> str:
 def _parse_style_italic(element: Mapping[str, Any]) -> str:
     return f"*{element['text']}*"
 
+
 def _parse_style_strike(element: Mapping[str, Any]) -> str:
     return f"~~{element['text']}~~"
+
 
 def _parse_style_underline(element: Mapping[str, Any]) -> str:
     return f"<u>{element['text']}</u>"
 
+
 def _parse_style_code(element: Mapping[str, Any]) -> str:
     return f"`{element['text']}`"
+
 
 def _parse_element_link(element: Mapping[str, Any]) -> str:
     match element["type"]:
@@ -29,6 +33,7 @@ def _parse_element_link(element: Mapping[str, Any]) -> str:
             return [f"[{element['text']}]({element['url']})"]
 
     return []
+
 
 def _parse_text(element):
     if "style" not in element or not isinstance(element["style"], dict):
@@ -44,6 +49,7 @@ def _parse_text(element):
 
     return [str(element["text"])]
 
+
 def _parse_text_list(element):
     indentation = "  " * element.get("indent", 0)
     style = element.get("style", "bullet")
@@ -51,28 +57,31 @@ def _parse_text_list(element):
     parsed = _parse_elements(element)
 
     if style == "ordered":
-        return [f"{indentation}{i+1}. {e}\n" for i, e in enumerate(parsed)]
+        return [f"{indentation}{i + 1}. {e}\n" for i, e in enumerate(parsed)]
     else:
         return [f"{indentation}* {e}\n" for e in parsed]
+
 
 def _parse_element_quote(element):
     parsed = _parse_elements(element)
     return [f"> {e}\n" for e in parsed]
 
+
 def _parse_element_preformatted(element):
     parsed = "\n".join(_parse_elements(element))
     return [f"```\n{parsed}\n```"]
 
+
 def _parse_elements(element):
     result = []
     elements = element.get("elements", False)
-
 
     if isinstance(elements, Iterable):
         for element in elements:
             result = result + _parse_types(element)
 
     return result
+
 
 TYPE_PARSER = {
     "rich_text": _parse_elements,
@@ -84,8 +93,9 @@ TYPE_PARSER = {
     "link": _parse_element_link,
 }
 
+
 def _parse_types(elements):
-    if isinstance(elements, Dict):
+    if isinstance(elements, dict):
         element_type = elements.get("type", False)
         if element_type and element_type in TYPE_PARSER:
             return TYPE_PARSER[element_type](elements)
@@ -96,7 +106,7 @@ def _parse_types(elements):
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
     output = []
 
-    if isinstance(blocks, List):
+    if isinstance(blocks, list):
         for block in blocks:
             output = output + _parse_types(block)
 

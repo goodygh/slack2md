@@ -85,29 +85,28 @@ valid_blocks = [
         [
             {
                 "type": "rich_text_list",
-                "elements": [{
-                    "type": "rich_text_section",
-                    "elements": [{
-                        "type": "text",
-                        "text": f"{word} 1"
-                    }]
-                }],
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1"}],
+                    }
+                ],
                 "style": "bullet",
                 "indent": 0,
-                "border": 0
-            }, {
+                "border": 0,
+            },
+            {
                 "type": "rich_text_list",
-                "elements": [{
-                    "type": "rich_text_section",
-                    "elements": [{
-                        "type": "text",
-                        "text": f"{word} 1.1"
-                    }]
-                }],
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1.1"}],
+                    }
+                ],
                 "style": "bullet",
                 "indent": 1,
-                "border": 0
-            }
+                "border": 0,
+            },
         ],
         (f"* {word} 1\n  * {word} 1.1\n"),
     ),
@@ -115,53 +114,41 @@ valid_blocks = [
         [
             {
                 "type": "rich_text_list",
-                "elements": [{
-                    "type": "rich_text_section",
-                    "elements": [{
-                        "type": "text",
-                        "text": f"{word} 1"
-                    }]
-                }],
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1"}],
+                    }
+                ],
                 "style": "ordered",
                 "indent": 0,
-                "border": 0
-            }, {
+                "border": 0,
+            },
+            {
                 "type": "rich_text_list",
-                "elements": [{
-                    "type": "rich_text_section",
-                    "elements": [{
-                        "type": "text",
-                        "text": f"{word} 1.1"
-                    }]
-                }],
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1.1"}],
+                    }
+                ],
                 "style": "ordered",
                 "indent": 1,
-                "border": 0
-            }
+                "border": 0,
+            },
         ],
         (f"1. {word} 1\n  1. {word} 1.1\n"),
     ),
     (
-        [
-            {
-                "type": "rich_text_quote",
-                "elements": [{
-                    "type": "text",
-                    "text": word
-                }]
-            }
-        ],
+        [{"type": "rich_text_quote", "elements": [{"type": "text", "text": word}]}],
         (f"> {word}\n"),
     ),
     (
         [
             {
                 "type": "rich_text_preformatted",
-                "elements": [{
-                    "type": "text",
-                    "text": word
-                }],
-                "border": 0
+                "elements": [{"type": "text", "text": word}],
+                "border": 0,
             }
         ],
         (f"```\n{word}\n```"),
