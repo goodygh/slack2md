@@ -34,10 +34,13 @@ STYLE_PARSER = {
 
 
 def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
-    if "url" not in element or "text" not in element:
+    if "url" not in element:
         return []
 
-    return [f"[{element['text']}]({element['url']})"]
+    if "text" not in element:
+        return [f"{element['url']}"]
+    else:
+        return [f"[{element['text']}]({element['url']})"]
 
 
 def _parse_styles(element: Mapping[str, Any]) -> list[str]:
