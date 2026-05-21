@@ -17,6 +17,9 @@ def _parse_style_strike(element: Mapping[str, Any]) -> str:
 def _parse_style_underline(element: Mapping[str, Any]) -> str:
     return f"<u>{element['text']}</u>"
 
+def _parse_style_code(element: Mapping[str, Any]) -> str:
+    return f"`{element['text']}`"
+
 def _parse_element_link(element: Mapping[str, Any]) -> str:
     match element["type"]:
         case "link":
