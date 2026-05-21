@@ -109,6 +109,13 @@ def _parse_element_user(element: Mapping[str, Any]) -> list[str]:
         return [f"@{element['user_id']}"]
 
 
+def _parse_element_broadcast(element: Mapping[str, Any]) -> list[str]:
+    if "range" not in element:
+        return []
+    else:
+        return [f"@{element['range']}"]
+
+
 def _parse_elements(element: Mapping[str, Any]) -> list[str]:
     result: list[str] = []
     elements = element.get("elements", False)
@@ -130,6 +137,7 @@ TYPE_PARSER = {
     "link": _parse_element_link,
     "emoji": _parse_element_emoji,
     "user": _parse_element_user,
+    "broadcast": _parse_element_broadcast,
 }
 
 
