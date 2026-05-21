@@ -42,8 +42,11 @@ def _parse_text(element):
     return [str(element["text"])]
 
 def _parse_text_list(element):
+    indent = element.get("indent", 0)
+    indentation = "  " * indent
+
     parsed = _parse_elements(element)
-    return list(map(lambda e: f"* {e}\n", parsed))
+    return list(map(lambda e: f"{indentation}* {e}\n", parsed))
 
 def _parse_elements(element):
     result = []
