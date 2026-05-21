@@ -4,19 +4,19 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
-def parse_element_bold(element: Mapping[str, Any]) -> str:
+def _parse_style_bold(element: Mapping[str, Any]) -> str:
     return f"**{element['text']}**"
 
 
-def parse_element_italic(element: Mapping[str, Any]) -> str:
+def _parse_style_italic(element: Mapping[str, Any]) -> str:
     return f"*{element['text']}*"
 
 
-def parse_element_strike(element: Mapping[str, Any]) -> str:
+def _parse_style_strike(element: Mapping[str, Any]) -> str:
     return f"~~{element['text']}~~"
 
 
-def parse_element_link(element: Mapping[str, Any]) -> str:
+def _parse_element_link(element: Mapping[str, Any]) -> str:
     return f"[{element['text']}]({element['url']})"
 
 
@@ -28,10 +28,10 @@ def _parse_element(element: Mapping[str, Any]) -> str:
 
             style_name = list(element["style"].keys())[0]
             style_enabled = list(element["style"].values())[0]
-            style_function_name = f"parse_element_{style_name}"
+            style_function_name = f"_parse_style_{style_name}"
 
             if style_enabled and style_function_name in globals():
-                style_function = globals()[f"parse_element_{style_name}"]
+                style_function = globals()[f"_parse_style_{style_name}"]
                 return str(style_function(element))
 
             return str(element["text"])
@@ -40,7 +40,7 @@ def _parse_element(element: Mapping[str, Any]) -> str:
             if "url" not in element or "text" not in element:
                 pass
 
-            return str(parse_element_link(element))
+            return str(_parse_element_link(element))
 
     return ""
 
