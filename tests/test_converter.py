@@ -24,6 +24,39 @@ invalid_blocks = [
     [
         {
             "type": "rich_text",
+            "elements": [{"type": "rich_text_section", "elements": [{"type": "text"}]}],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [
+                {"type": "rich_text_section", "elements": [{"type": "text", "style": None}]}
+            ],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [
+                {"type": "rich_text_section", "elements": [{"type": "text", "style": "bold"}]}
+            ],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
+            "elements": [
+                {
+                    "type": "rich_text_section",
+                    "elements": [{"type": "text", "style": "bold", "text": None}],
+                }
+            ],
+        }
+    ],
+    [
+        {
+            "type": "rich_text",
             "elements": [{"type": "rich_text_section", "elements": [{"type": "link"}]}],
         }
     ],
