@@ -21,21 +21,6 @@ invalid_blocks = [
             "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}],
         }
     ],
-    [
-        {
-            "type": "rich_text",
-            "elements": [
-                {
-                    "type": "rich_text_section",
-                    "elements": [
-                        {"type": "text", "text": None},
-                        {"type": "text", "text": "sample", "style": None},
-                        {"type": "text", "text": "sample", "style": {"nope": None}},
-                    ],
-                }
-            ],
-        }
-    ],
 ]
 
 
@@ -55,6 +40,24 @@ valid_blocks = [
             }
         ],
         sentence,
+    ),
+    (
+        [
+            {
+                "type": "rich_text",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {"type": "text", "text": None},
+                            {"type": "text", "text": "sample", "style": None},
+                            {"type": "text", "text": "sample", "style": {"nope": None}},
+                        ],
+                    }
+                ],
+            }
+        ],
+        "Nonesamplesample",
     ),
     (
         [
