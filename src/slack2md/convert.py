@@ -59,13 +59,14 @@ def _parse_text(element: Mapping[str, Any]) -> list[str]:
 
 
 def _parse_text_list(element: Mapping[str, Any]) -> list[str]:
+    offset = element.get("offset", 0) + 1
     indentation = "  " * element.get("indent", 0)
     style = element.get("style", "bullet")
 
     parsed = _parse_elements(element)
 
     if style == "ordered":
-        return [f"{indentation}{i + 1}. {e}\n" for i, e in enumerate(parsed)]
+        return [f"{indentation}{i + offset}. {e}\n" for i, e in enumerate(parsed)]
     else:
         return [f"{indentation}* {e}\n" for e in parsed]
 
