@@ -122,7 +122,7 @@ def _parse_elements(element: Mapping[str, Any]) -> list[str]:
 
     if isinstance(elements, list):
         for element in elements:
-            result = result + _parse_types(element)
+            result.extend(_parse_types(element))
 
     return result
 
@@ -160,6 +160,6 @@ def blocks_to_markdown(blocks: list[Mapping[str, Any]]) -> str:
 
     if isinstance(blocks, list):
         for block in blocks:
-            output = output + _parse_types(block)
+            output.extend(_parse_types(block))
 
     return "".join(output)
