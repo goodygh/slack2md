@@ -155,6 +155,26 @@ valid_blocks = [
     (
         [
             {
+                "type": "rich_text",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": word,
+                                "style": {"strike": True, "underline": True, "italic": True},
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+        f"*<u>~~{word}~~</u>*",
+    ),
+    (
+        [
+            {
                 "type": "rich_text_list",
                 "elements": [
                     {
