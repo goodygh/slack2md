@@ -9,11 +9,17 @@ def invalid_blocks():
     return [
         [],
         [{}],
+        [{"type": None}],
         [{"type": "rich_text"}],
         [{"type": "rich_text", "elements": None}],
         [{"type": "rich_text", "elements": []}],
-        [{"type": "rich_text", "elements": [{"type": "text"}]}],
-        [{"type": "rich_text", "elements": [{"type": "text", "text": None}]}],
+        [{"type": "rich_text", "elements": [{"type": None }]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section"}]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "text": None}]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": None}]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": []}]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": None}]}]}],
+        [{"type": "rich_text", "elements": [{"type": "rich_text_section", "elements": [{"type": "text", "text": None}]}]}],
     ]
 
 
