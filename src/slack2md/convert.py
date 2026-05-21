@@ -4,24 +4,24 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
-def _parse_style_bold(element: Mapping[str, Any]) -> str:
-    return f"**{element['text']}**"
+def _parse_style_bold(text: Mapping[str, Any]) -> str:
+    return f"**{text}**"
 
 
-def _parse_style_italic(element: Mapping[str, Any]) -> str:
-    return f"*{element['text']}*"
+def _parse_style_italic(text: Mapping[str, Any]) -> str:
+    return f"*{text}*"
 
 
-def _parse_style_strike(element: Mapping[str, Any]) -> str:
-    return f"~~{element['text']}~~"
+def _parse_style_strike(text: Mapping[str, Any]) -> str:
+    return f"~~{text}~~"
 
 
-def _parse_style_underline(element: Mapping[str, Any]) -> str:
-    return f"<u>{element['text']}</u>"
+def _parse_style_underline(text: Mapping[str, Any]) -> str:
+    return f"<u>{text}</u>"
 
 
-def _parse_style_code(element: Mapping[str, Any]) -> str:
-    return f"`{element['text']}`"
+def _parse_style_code(text: Mapping[str, Any]) -> str:
+    return f"`{text}`"
 
 
 def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
@@ -31,24 +31,29 @@ def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
     return [f"[{element['text']}]({element['url']})"]
 
 
+def _parse_styles(element: Mapping[str, Any]) -> list[str]:
+    result = element["text"]
+
+    for style_name in element["style"]:
+        style_function_name = f"_parse_style_{style_name}"
+
+        if style_function_name in globals():
+            style_function = globals()[f"_parse_style_{style_name}"]
+            result = str(style_function(result))
+
+    return [result]
+
+
 def _parse_text(element: Mapping[str, Any]) -> list[str]:
     if "text" not in element or not isinstance(element["text"], str):
         return []
 
     if (
-        "style" not in element
-        or not isinstance(element["style"], dict)
-        or len(element["style"].keys()) == 0
+        "style" in element
+        and isinstance(element["style"], dict)
+        and len(element["style"].keys()) > 0
     ):
-        return [str(element["text"])]
-
-    style_name = list(element["style"].keys())[0]
-    style_enabled = list(element["style"].values())[0]
-    style_function_name = f"_parse_style_{style_name}"
-
-    if style_enabled and style_function_name in globals():
-        style_function = globals()[f"_parse_style_{style_name}"]
-        return [str(style_function(element))]
+        return _parse_styles(element)
 
     return [str(element["text"])]
 
