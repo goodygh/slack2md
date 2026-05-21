@@ -32,6 +32,9 @@ def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
 
 
 def _parse_text(element: Mapping[str, Any]) -> list[str]:
+    if "text" not in element:
+        return []
+
     if "style" not in element or not isinstance(element["style"], dict):
         return [str(element["text"])]
 
