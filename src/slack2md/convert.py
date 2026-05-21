@@ -4,6 +4,19 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
+def _parse_element(element) -> str:
+    print(element)
+    match element["type"]:
+        case "text":
+            if "style" not in element:
+                return element["text"]
+
+            if element["style"]["bold"]:
+                return f"**{element['text']}**"
+
+    return ""
+
+
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
     output = ""
 
@@ -13,6 +26,6 @@ def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
 
         for element in block["elements"]:
             for e in element["elements"]:
-                output += e["text"]
+                output += _parse_element(e)
 
     return output
