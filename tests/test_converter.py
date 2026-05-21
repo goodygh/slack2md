@@ -231,6 +231,24 @@ valid_blocks = [
         (f"1. {word} 1\n  1. {word} 1.1\n"),
     ),
     (
+        [
+            {
+                "type": "rich_text_list",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [{"type": "text", "text": f"{word} 1"}],
+                    }
+                ],
+                "style": "ordered",
+                "indent": 0,
+                "offset": 3,
+                "border": 0,
+            },
+        ],
+        (f"4. {word} 1\n"),
+    ),
+    (
         [{"type": "rich_text_quote", "elements": [{"type": "text", "text": word}]}],
         (f"> {word}\n"),
     ),
