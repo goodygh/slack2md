@@ -15,14 +15,15 @@ def parse_italic(text: str) -> str:
 def _parse_element(element: Mapping[str, Any]) -> str:
     match element["type"]:
         case "text":
-            if "style" not in element:
+            if "style" not in element or not isinstance(element["style"], dict):
                 return str(element["text"])
 
             style_name = list(element["style"].keys())[0]
             style_enabled = list(element["style"].values())[0]
-            style_function = globals()[f"parse_{style_name}"]
+            style_function_name = f"parse_{style_name}"
 
-            if style_enabled:
+            if style_enabled and style_function_name in globals():
+                style_function = globals()[f"parse_{style_name}"]
                 return str(style_function(element["text"]))
 
             return str(element["text"])
@@ -33,10 +34,12 @@ def _parse_element(element: Mapping[str, Any]) -> str:
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
     output = ""
     for block in blocks:
-        if "elements" not in block:
+        if "elements" not in block or not isinstance(block["elements"], Iterable):
             break
 
         for element in block["elements"]:
+            if "elements" not in element or not isinstance(element["elements"], Iterable):
+                break
             for e in element["elements"]:
                 output += _parse_element(e)
 
