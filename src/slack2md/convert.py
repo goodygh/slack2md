@@ -5,7 +5,6 @@ from typing import Any
 
 
 def _parse_element(element) -> str:
-    print(element)
     match element["type"]:
         case "text":
             if "style" not in element:
