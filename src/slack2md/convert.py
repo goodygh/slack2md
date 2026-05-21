@@ -40,6 +40,10 @@ def _parse_text(element):
 
     return [str(element["text"])]
 
+def _parse_text_list(element):
+    parsed = _parse_elements(element)
+    return list(map(lambda e: f"* {e}\n", parsed))
+
 def _parse_elements(element):
     result = []
     elements = element.get("elements", False)
@@ -53,6 +57,7 @@ def _parse_elements(element):
 TYPE_PARSER = {
     "rich_text": _parse_elements,
     "rich_text_section": _parse_elements,
+    "rich_text_list": _parse_text_list,
     "text": _parse_text,
     "link": _parse_element_link,
 }
