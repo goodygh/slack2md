@@ -17,6 +17,15 @@ def invalid_blocks():
     ]
 
 
+# testdataset
+fake = Faker()
+sentence = fake.sentences(1)[0]
+
+valid_blocks = [
+    ([{ "type": "rich_text", "elements": [{"type": "rich_text_section", "elements":[{"type": "text", "text": sentence}]}]}], sentence),
+]
+
+
 def test_rich_text_plain_text_section():
     fake = Faker()
     sentences = fake.sentences()
@@ -39,3 +48,9 @@ def test_rich_text_plain_text_section():
 
 def test_blocks_to_markdown_invalid_inputs(invalid_blocks):
     assert blocks_to_markdown(invalid_blocks) == ""
+
+
+@pytest.mark.parametrize("value, expected", valid_blocks)
+def test_blocks_to_markdown_valid_inputs(value, expected):
+    print(value)
+    assert blocks_to_markdown(value) == expected
