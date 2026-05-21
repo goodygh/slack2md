@@ -151,7 +151,7 @@ valid_blocks = [
                 }]
             }
         ],
-        (f"> {word}"),
+        (f"> {word}\n"),
     ),
 ]
 
