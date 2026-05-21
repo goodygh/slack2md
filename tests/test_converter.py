@@ -306,6 +306,15 @@ valid_blocks = [
     (
         [
             {
+                "type": "unkown",
+                "name": "unkown",
+            }
+        ],
+        ("unsupported type: unkown"),
+    ),
+    (
+        [
+            {
                 "type": "rich_text_section",
                 "elements": [{"type": "link", "url": "https://example.com"}],
             }
