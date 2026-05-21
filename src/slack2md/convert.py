@@ -4,23 +4,23 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 
-def _parse_style_bold(text: Mapping[str, Any]) -> str:
+def _parse_style_bold(text: str) -> str:
     return f"**{text}**"
 
 
-def _parse_style_italic(text: Mapping[str, Any]) -> str:
+def _parse_style_italic(text: str) -> str:
     return f"*{text}*"
 
 
-def _parse_style_strike(text: Mapping[str, Any]) -> str:
+def _parse_style_strike(text: str) -> str:
     return f"~~{text}~~"
 
 
-def _parse_style_underline(text: Mapping[str, Any]) -> str:
+def _parse_style_underline(text: str) -> str:
     return f"<u>{text}</u>"
 
 
-def _parse_style_code(text: Mapping[str, Any]) -> str:
+def _parse_style_code(text: str) -> str:
     return f"`{text}`"
 
 
