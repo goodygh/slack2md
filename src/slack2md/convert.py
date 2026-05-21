@@ -24,7 +24,7 @@ def _parse_style_code(element: Mapping[str, Any]) -> str:
     return f"`{element['text']}`"
 
 
-def _parse_element_link(element: Mapping[str, Any]) -> str:
+def _parse_element_link(element: Mapping[str, Any]) -> list[str]:
     match element["type"]:
         case "link":
             if "url" not in element or "text" not in element:
@@ -35,7 +35,7 @@ def _parse_element_link(element: Mapping[str, Any]) -> str:
     return []
 
 
-def _parse_text(element):
+def _parse_text(element: Mapping[str, Any]) -> list[str]:
     if "style" not in element or not isinstance(element["style"], dict):
         return [str(element["text"])]
 
@@ -50,7 +50,7 @@ def _parse_text(element):
     return [str(element["text"])]
 
 
-def _parse_text_list(element):
+def _parse_text_list(element: Mapping[str, Any]) -> list[str]:
     indentation = "  " * element.get("indent", 0)
     style = element.get("style", "bullet")
 
@@ -62,18 +62,18 @@ def _parse_text_list(element):
         return [f"{indentation}* {e}\n" for e in parsed]
 
 
-def _parse_element_quote(element):
+def _parse_element_quote(element: Mapping[str, Any]) -> list[str]:
     parsed = _parse_elements(element)
     return [f"> {e}\n" for e in parsed]
 
 
-def _parse_element_preformatted(element):
+def _parse_element_preformatted(element: Mapping[str, Any]) -> list[str]:
     parsed = "\n".join(_parse_elements(element))
     return [f"```\n{parsed}\n```"]
 
 
-def _parse_elements(element):
-    result = []
+def _parse_elements(element: Mapping[str, Any]) -> list[str]:
+    result: list[str] = []
     elements = element.get("elements", False)
 
     if isinstance(elements, Iterable):
@@ -94,7 +94,7 @@ TYPE_PARSER = {
 }
 
 
-def _parse_types(elements):
+def _parse_types(elements: Mapping[str, Any]) -> list[str]:
     if isinstance(elements, dict):
         element_type = elements.get("type", False)
         if element_type and element_type in TYPE_PARSER:
@@ -104,7 +104,7 @@ def _parse_types(elements):
 
 
 def blocks_to_markdown(blocks: Iterable[Mapping[str, Any]]) -> str:
-    output = []
+    output: list[str] = [""]
 
     if isinstance(blocks, list):
         for block in blocks:
